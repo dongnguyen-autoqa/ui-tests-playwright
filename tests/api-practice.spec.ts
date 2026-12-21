@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-// Bài luyện API test với Playwright (fixture "request", không mở trình duyệt)
+// API tests with the Playwright "request" fixture (no browser is opened)
 const API = 'https://jsonplaceholder.typicode.com';
 
 test('GET a post returns the expected fields', async ({ request }) => {

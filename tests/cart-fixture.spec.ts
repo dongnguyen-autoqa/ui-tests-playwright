@@ -1,6 +1,6 @@
 import { test, expect } from '../fixtures/pages';
 
-// Cùng test giỏ hàng, nhưng dùng fixture: không cần new page object, không lặp lại bước login
+// The same cart test written with custom fixtures: no page objects to create, no repeated login steps
 test('add a product to the cart (with fixtures)', async ({ loggedInPage, cartPage, page }) => {
   await expect(loggedInPage.title).toHaveText('Products');
 
