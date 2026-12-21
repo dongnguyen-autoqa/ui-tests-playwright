@@ -9,3 +9,6 @@ node_modules/
 
 # Rider
 .idea/
+
+# Not part of this project
+app/
