@@ -25,6 +25,7 @@ Every test runs on **Chromium, Firefox and WebKit**.
 | UI tests | Page Object Model, `data-test` and role/placeholder locators, web-first assertions |
 | API tests | Playwright `request` fixture |
 | Fixtures | `test.extend` for page objects and a logged-in page |
+| Test data | Kept in `data/testData.ts`, separate from locators (page objects) and from the base URL (config) |
 | Reporting | HTML report, trace on retry |
 | CI | GitHub Actions on every push and pull request; the HTML report is kept as an artifact |
 
@@ -37,12 +38,14 @@ pages/
   CartPage.ts           names of the items in the cart
 fixtures/
   pages.ts              custom fixtures: loginPage, inventoryPage, cartPage, loggedInPage
+data/
+  testData.ts           users, products and expected messages used by the tests
 tests/
   login.spec.ts         valid and locked-out login
   cart.spec.ts          add a product to the cart
   cart-fixture.spec.ts  the cart flow using the custom fixtures
   api-practice.spec.ts  GET, POST, filter and 404 API checks
-playwright.config.ts    browsers, reporter, retries on CI
+playwright.config.ts    base URL, browsers, reporter, retries on CI
 .github/workflows/      CI pipeline
 ```
 

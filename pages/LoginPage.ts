@@ -1,4 +1,4 @@
-﻿import { Page, Locator} from "@playwright/test";
+import { Page, Locator} from "@playwright/test";
 
 export class LoginPage {
     readonly page: Page;
@@ -16,7 +16,7 @@ export class LoginPage {
     }
     
     async goto() {
-        await this.page.goto('https://www.saucedemo.com/');
+        await this.page.goto('/');
     }
     async login(username: string, password: string) {
         await this.usernameInput.fill(username);

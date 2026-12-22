@@ -2,6 +2,7 @@ import { test as base } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
 import { InventoryPage } from '../pages/InventoryPage';
 import { CartPage } from '../pages/CartPage';
+import { users } from '../data/testData';
 
 // Custom fixtures and their types
 type MyFixtures = {
@@ -23,7 +24,7 @@ export const test = base.extend<MyFixtures>({
   },
   loggedInPage: async ({ loginPage, inventoryPage }, use) => {
     await loginPage.goto();                  // setup: runs before the test
-    await loginPage.login('standard_user', 'secret_sauce');
+    await loginPage.login(users.standard.username, users.standard.password);
     await use(inventoryPage);                // the test runs here
     // teardown: code after use() runs after the test (e.g. clean up data)
   },
